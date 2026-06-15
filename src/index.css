@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-ivory-light: #FAF9F6;   /* Softest warm white */
+  --color-ivory: #F5F2EB;         /* Ivory white base */
+  --color-ivory-dark: #EAE5D9;    /* Slightly darker warm white for depth */
+  
+  --color-gold-light: #F3E5C8;    /* Super light gold accent */
+  --color-gold: #C5A880;          /* Classic muted gold */
+  --color-gold-dark: #9A7B56;     /* Deep luxury gold */
+  --color-gold-accent: #D4AF37;   /* Metallic gold highlight */
+  
+  --color-luxury-charcoal: #1E1B18; /* Elegant warm charcoal */
+  --color-luxury-slate: #2B2724;    /* Dark card background */
+  --color-luxury-accent: #D4AF37;
+
+  --font-serif: "Cormorant Garamond", "NTR", serif;
+  --font-sans: "Montserrat", "NTR", sans-serif;
+
+  --animate-fade-in-slow: fadeIn 1.5s ease-out forwards;
+  --animate-fade-in-up-slow: fadeInUp 1.5s ease-out forwards;
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* Base configuration styling */
+html {
+  scroll-behavior: smooth;
+  font-family: "Montserrat", "NTR", sans-serif;
+}
+
+body {
+  background-color: var(--color-ivory-light);
+  color: var(--color-luxury-charcoal);
+  transition-property: color, background-color;
+  transition-duration: 500ms;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.dark {
+  background-color: var(--color-luxury-charcoal);
+  color: var(--color-ivory-light);
+}
+
+h1, h2, h3, h4, .font-elegant {
+  font-family: "Cormorant Garamond", "NTR", serif;
+  letter-spacing: 0.05em;
+}
+
+/* Custom CSS Utilities */
+
+/* Gold Foil Gradient Effect */
+.gold-text-gradient {
+  background: linear-gradient(135deg, #B89742 0%, #D4AF37 45%, #F3E5C8 70%, #D4AF37 85%, #AA7C11 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-bg-gradient {
+  background: linear-gradient(135deg, #AA7C11 0%, #D4AF37 50%, #F3E5C8 75%, #D4AF37 90%, #9A7B56 100%);
+}
+
+.gold-border-gradient {
+  border-image: linear-gradient(135deg, #AA7C11, #D4AF37, #F3E5C8, #D4AF37, #9A7B56) 1;
+}
+
+/* Premium Card & Glassmorphism styles */
+.luxury-card {
+  background-color: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(197, 168, 128, 0.4);
+  border-radius: 1rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  transition-property: all;
+  transition-duration: 300ms;
+}
+
+.dark .luxury-card {
+  background-color: rgba(43, 39, 36, 0.6);
+  border-color: rgba(154, 123, 86, 0.2);
+}
+
+/* Customized scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--color-ivory-light);
+}
+
+.dark ::-webkit-scrollbar-track {
+  background-color: var(--color-luxury-charcoal);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(197, 168, 128, 0.5);
+  border-radius: 9999px;
+  transition-property: background-color;
+  transition-duration: 200ms;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(154, 123, 86, 0.7);
+}
+
+/* Floral motif decorations */
+.floral-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+
+.floral-divider::before,
+.floral-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(197, 168, 128, 0.4) 50%, transparent);
+  max-width: 120px;
+}
+
+/* Photo frame style */
+.wedding-photo-frame {
+  position: relative;
+  padding: 12px;
+  background: white;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.dark .wedding-photo-frame {
+  background: #23201D;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.wedding-photo-frame::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  border: 1px solid rgba(197, 168, 128, 0.3);
+  pointer-events: none;
+}
